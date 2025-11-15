@@ -32,8 +32,8 @@ namespace HSM
         {
             if(!started) Start();
 
-            InternalTick(deltaTime);
-            //sequencer.Tick(deltaTime);//完全由序列器来负责更新
+            //InternalTick(deltaTime);
+            sequencer.Tick(deltaTime);//完全由序列器来负责更新
         }
 
         internal void InternalTick(float deltaTime) => root.Update(deltaTime);

@@ -24,17 +24,17 @@ namespace HSM
         //状态转换，但实际实现不再这里（当然，可以是这里）
         public void RequestTransition(State from, State to)
         {
-            stateMachine.ChangeState(from, to);
+            //stateMachine.ChangeState(from, to);
 
-            ////当接到转换时先看看是否有效，再看看目前是否有别的序列再运行
-            ////有就放到待定里头，没有就看是转换状态
-            //if (to == null || from == to) return;
-            //if (sequencer != null)
-            //{
-            //    pending = (from, to);
-            //    return;
-            //}
-            //BeginTransition(from, to);
+            //当接到转换时先看看是否有效，再看看目前是否有别的序列再运行
+            //有就放到待定里头，没有就看是转换状态
+            if (to == null || from == to) return;
+            if (sequencer != null)
+            {
+                pending = (from, to);
+                return;
+            }
+            BeginTransition(from, to);
         }
 
         //开启转换（过度）
@@ -113,21 +113,4 @@ namespace HSM
         }
     }
 
-
-    public interface ISequence
-    {
-        bool IsDone { get; }//序列是否完成
-        void Start();//开始序列
-        bool Update();//序列执行
-    }
-
-    //立即结束序列，类似于空序列
-    public class NoopPhase : ISequence
-    {
-        public bool IsDone { get; private set; }
-
-        public void Start() => IsDone = true;
-
-        public bool Update() => IsDone;
-    }
 }
